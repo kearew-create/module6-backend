@@ -1,24 +1,9 @@
 const express = require("express");
 const app = express();
 
-app.get("/", (req, res) => {
-  res.send("Hello from Express!");
-});
-
-app.listen(3000, () => {
-  console.log("Server running on port 3000");
-});
-const express = require("express");
-const app = express();
-
-app.get("/", (req, res) => {
-  res.send("Hello from Express!");
-});
-
-app.listen(3000, () => {
-  console.log("Server running on port 3000");
-});
 app.use(express.json());
+
+// TEMP USERS (assignment requirement)
 const users = [
   {
     id: 1,
@@ -33,15 +18,9 @@ const users = [
     role: "student"
   }
 ];
+
+// LOGIN ROUTE (assignment requirement)
 app.post("/login", (req, res) => {
-  const { email, password } = req.body;
-
-  const user = users.find(
-    (u) => u.email === email && u.password === password
-  );
-
-  if (!user) {
-    app.post("/login", (req, res) => {
   const { email, password } = req.body;
 
   const user = users.find(
@@ -57,10 +36,11 @@ app.post("/login", (req, res) => {
     role: user.role
   });
 });
-// Temporary in-memory courses list
+
+// TEMP COURSES LIST (assignment requirement)
 let courses = [];
 
-// CREATE (teachers only)
+// CREATE COURSE (teachers only)
 app.post("/courses", (req, res) => {
   if (req.body.role !== "teacher") {
     return res.status(403).json({ error: "Not authorized" });
@@ -75,7 +55,7 @@ app.post("/courses", (req, res) => {
   res.json(course);
 });
 
-// UPDATE (teachers only)
+// UPDATE COURSE (teachers only)
 app.put("/courses/:id", (req, res) => {
   if (req.body.role !== "teacher") {
     return res.status(403).json({ error: "Not authorized" });
@@ -92,7 +72,7 @@ app.put("/courses/:id", (req, res) => {
   res.json(course);
 });
 
-// DELETE (teachers only)
+// DELETE COURSE (teachers only)
 app.delete("/courses/:id", (req, res) => {
   if (req.body.role !== "teacher") {
     return res.status(403).json({ error: "Not authorized" });
@@ -104,10 +84,12 @@ app.delete("/courses/:id", (req, res) => {
   res.json({ message: "Course deleted" });
 });
 
+// BASIC HOME ROUTE
+app.get("/", (req, res) => {
+  res.send("Hello from Express!");
+});
 
-
-  res.json({
-    message: "Login successful",
-    role: user.role
-  });
+// START SERVER
+app.listen(3000, () => {
+  console.log("Server running on port 3000");
 });
